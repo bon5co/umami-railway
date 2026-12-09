@@ -1,4 +1,5 @@
-FROM umamisoftware/umami:3.2
+# upstream: umami-software/umami
+FROM umamisoftware/umami:3
 
 USER root
 

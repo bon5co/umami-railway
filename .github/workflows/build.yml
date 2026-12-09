@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Weekly rebuild so the rolling :3 tag keeps tracking umamisoftware/umami:3.
+    - cron: '0 3 * * 1'
 
 jobs:
   image:
@@ -26,4 +29,4 @@ jobs:
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/umami-railway:latest
-            ghcr.io/${{ github.repository_owner }}/umami-railway:3.2.0
+            ghcr.io/${{ github.repository_owner }}/umami-railway:3

@@ -4,9 +4,9 @@
 
 **Deploy on Railway:** [Umami template](https://railway.com/deploy/umami-v320-or-google-analytics-alternati?referralCode=Z1xivh&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-Railway-tuned [Umami](https://umami.is) 3.2.0 image.
+Railway-tuned [Umami](https://umami.is) 3.x image, published as the rolling `:3` tag.
 
-Two changes over `umamisoftware/umami:3.2`, both of which exist because of how
+Two changes over `umamisoftware/umami:3`, both of which exist because of how
 Railway deploys behave:
 
 1. **The admin account is claimed at boot instead of shipped with a public
@@ -22,9 +22,10 @@ Railway deploys behave:
    redeploying, and it targets the seeded row by id so an admin the deployer
    creates later is never touched.
 
-2. **Pinned.** Upstream's `postgresql-latest` / `latest` tags move, and Umami
-   applies one-way Prisma migrations on boot, so tracking a rolling tag turns
-   every redeploy into an unrequested upgrade.
+2. **Pinned to the major line.** The image tracks `umamisoftware/umami:3` and is
+   rebuilt every Monday, so it rolls through 3.x minor and patch releases and
+   never crosses to Umami 4. Upstream's `postgresql-latest` / `latest` tags
+   would, which is why the wrapper does not use them.
 
 ## Variables
 
