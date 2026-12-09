@@ -18,6 +18,10 @@ COPY railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 RUN chmod +x /usr/local/bin/railway-entrypoint.sh \
     && chown -R nextjs:nodejs /app/scripts
 
+# Umami reads DATABASE_TYPE at runtime. Baked here, not published as a template variable: a literal
+# template variable reaches the deployer as a blank required field.
+ENV DATABASE_TYPE=postgresql
+
 USER nextjs
 
 EXPOSE 3000
