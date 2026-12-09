@@ -6,10 +6,12 @@ USER root
 # bcryptjs + pg are used by the boot-time admin seeder. They are dependencies of
 # the app source but the standalone Next.js bundle does not necessarily trace
 # them into the runtime image. Install them into their own prefix rather than
-# /app, whose pnpm-resolved tree npm refuses to touch (ERESOLVE on react).
+# /app, whose pnpm-resolved tree must not be touched. Umami 3.5 removed npm from
+# the runtime image (pnpm is the only package manager left), so use pnpm.
 RUN mkdir -p /opt/railway-seed \
     && cd /opt/railway-seed \
-    && npm install --no-package-lock --no-audit --no-fund bcryptjs pg
+    && echo '{}' > package.json \
+    && pnpm add --ignore-workspace bcryptjs pg
 
 COPY railway-seed-admin.cjs /app/scripts/railway-seed-admin.cjs
 COPY railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
